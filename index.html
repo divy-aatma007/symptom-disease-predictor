@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptom Checker & Disease Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="container">
+      <h1>Symptom-Based Disease Predictor</h1>
+      <p>Select the symptoms you are experiencing to check possible conditions.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="disclaimer-box">
+      <strong>Medical Disclaimer:</strong> This tool is for educational and informational purposes only. It does not provide medical advice or replace a doctor's diagnosis.
+    </div>
+
+    <section class="card">
+      <div class="controls">
+        <input type="text" id="searchInput" placeholder="Search symptoms (e.g., fever, cough, headache)..." autocomplete="off">
+        <button type="button" id="clearBtn" class="btn-secondary">Clear All</button>
+      </div>
+
+      <div id="selectedBar" class="selected-bar hidden">
+        <span>Selected (<span id="selectedCount">0</span>):</span>
+        <div id="selectedTags" class="tag-list"></div>
+      </div>
+
+      <form id="symptomForm">
+        <div id="symptomGrid" class="symptom-grid">
+          <!-- Checkboxes populated by script.js -->
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Predict Possible Conditions</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="resultsSection" class="card hidden">
+      <h2>Possible Matches</h2>
+      <p class="subtext">Ranked based on symptom overlap. Consult a healthcare professional for evaluation.</p>
+      <div id="resultsList" class="results-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built as a basic symptom-matching web project.</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
